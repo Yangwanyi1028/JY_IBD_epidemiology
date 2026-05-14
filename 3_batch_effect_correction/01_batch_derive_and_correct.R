@@ -7,7 +7,7 @@
 # 工作路径
 tryCatch(
   { root_dir <- dirname(dirname(rstudioapi::getSourceEditorContext()$path)) },
-  error = function(e) { root_dir <- getwd() }
+  error = function(e) { root_dir <<- getwd() }
 )
 if (!file.exists("2_metadata_common.csv")) root_dir <- dirname(getwd())
 setwd(root_dir)
@@ -98,14 +98,14 @@ perm_batch <- adonis2(
   clr_mat ~ batch_id,
   data = meta,
   method = "euclidean",
-  permutations = 999,
+  permutations = 99,
   by = "margin"
 )
 perm_region <- adonis2(
   clr_mat ~ Region,
   data = meta,
   method = "euclidean",
-  permutations = 999,
+  permutations = 99,
   by = "margin"
 )
 
@@ -179,7 +179,7 @@ perm_batch_after <- adonis2(
   clr_combat_t ~ batch_id,
   data = meta,
   method = "euclidean",
-  permutations = 999,
+  permutations = 99,
   by = "margin"
 )
 write_csv(as.data.frame(perm_batch_after) %>% rownames_to_column("term"),

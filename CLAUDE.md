@@ -63,17 +63,33 @@ IBD_GBDdata/               ← raw per-cohort files (CSV + TXT formats)
 - **Taxonomy mapping**: `2_phylum_aggregation/genus_to_phylum.csv` maps genus → phylum. Unmatched genera are labelled `Other`. Extend this file when new genera appear rather than modifying the aggregation script.
 - **Shared controls deduplication**: cohorts that share control samples (HK CD/UC, PRJNA400072 PRISM, PRJNA400072 Netherlands) deduplicate by keeping controls from the first cohort loaded. This logic lives in `IBD_GBDdata/integrate_data.py`.
 
-## Planned but Not Yet Implemented (modules 4–9)
+## Analysis Modules — Full Pipeline
 
-According to `research_plan.md`, the remaining pipeline steps are:
+```bash
+# Run modules in order (each depends on the previous):
+Rscript 4_alpha_diversity/04_alpha_diversity.R
+Rscript 5_beta_diversity/05_beta_diversity.R
+Rscript 6_phylum_stacked_bars/06_phylum_stacked_bars.R   # needs module 2 + 3
+Rscript 7_differential_species/07_differential_species.R  # needs module 3
+Rscript 8_coabundance_networks/08_coabundance_networks.R  # needs module 3
+Rscript 9_dysbiosis_score/09_dysbiosis_score.R            # needs modules 3 + 7
+```
 
-| Module | Analysis | Key methods |
-|--------|----------|-------------|
-| 4 | Alpha diversity | Shannon, richness, Faith's PD; Kruskal-Wallis |
-| 5 | Beta diversity | Bray-Curtis PCoA + PERMANOVA |
-| 6 | Phylum stacked bar charts | 4 charts ordered by Firmicutes |
-| 7 | Differential species | LEfSe + MaAsLin2 (adj. p < 0.05) |
-| 8 | Co-abundance networks | Stage-specific network hubs |
-| 9 | Dysbiosis score + GBD correlation | ML scoring → Spearman vs. prevalence/incidence |
+| Module | Script | Key inputs | Key outputs |
+|--------|--------|-----------|-------------|
+| 4 | `04_alpha_diversity.R` | raw abundance + metadata | Shannon/Richness/Evenness boxplots; Dunn test CSV |
+| 5 | `05_beta_diversity.R` | CLR corrected matrix | PCoA plots (group + stage); PERMANOVA CSV |
+| 6 | `06_phylum_stacked_bars.R` | phylum long CSV + metadata | 4 stacked bar PNGs (CD/UC/IBD/Control) |
+| 7 | `07_differential_species.R` | CLR corrected matrix | LEfSe results CSV; volcano + LDA bar plots; optional MaAsLin2 |
+| 8 | `08_coabundance_networks.R` | CLR corrected matrix | edge lists, node metrics, network PNGs per stage×group |
+| 9 | `09_dysbiosis_score.R` | CLR + LEfSe markers + GBD CSV | sample score CSV; score vs. GBD scatter plots |
+
+**Additional R packages needed for modules 4–9:**
+
+```r
+install.packages(c("rstatix", "ggrepel", "igraph"))
+if (!requireNamespace("BiocManager")) install.packages("BiocManager")
+BiocManager::install("Maaslin2")   # optional — module 7 falls back to LEfSe-R if absent
+```
 
 New scripts should follow the existing naming pattern: `<N>_<folder>/0<N>_<description>.R`.

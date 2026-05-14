@@ -7,7 +7,7 @@
 # 也可手动设置： setwd("你的路径/JY_IBD epidemiology")
 tryCatch(
   { root_dir <- dirname(dirname(rstudioapi::getSourceEditorContext()$path)) },
-  error = function(e) { root_dir <- getwd() }
+  error = function(e) { root_dir <<- getwd() }
 )
 # 若数据不在当前目录，则假定在上级目录（脚本在 1_sample_size_stats/ 下时）
 if (!file.exists("2_metadata_common.csv")) root_dir <- dirname(getwd())

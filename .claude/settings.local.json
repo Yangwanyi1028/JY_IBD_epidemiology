@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(gh auth *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(gh repo *)",
+      "Bash(Rscript --version)",
+      "Bash(Rscript -e \"cat\\(requireNamespace\\('tidyverse', quietly=TRUE\\), requireNamespace\\('vegan', quietly=TRUE\\), requireNamespace\\('sva', quietly=TRUE\\), '\\\\n'\\)\")",
+      "Bash(Rscript 3_batch_effect_correction/01_batch_derive_and_correct.R)",
+      "Bash(xargs sed *)",
+      "Bash(xargs -0 *)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(Rscript 6_phylum_stacked_bars/06_phylum_stacked_bars.R)",
+      "Bash(Rscript *)"
+    ]
+  }
+}

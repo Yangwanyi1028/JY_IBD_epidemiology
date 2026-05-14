@@ -1,0 +1,74 @@
+Integration of 168,000 samples reveals global patterns of the human gut microbiome
+https://www.cell.com/cell/fulltext/S0092-8674(24)01430-2#sec-8
+
+文件"1_iso_country_Region_stage_prevalence_incidence.csv"，括号里是他们的分类
+包括了iso、Country、Region、stage、prevalence、incidence、country (CHN, DNK ,ESP, GBR, NLD, USA, AUS)这些列
+
+文件"2_metadata_common.csv"包括了以下的列，括号里是他们的分类
+sample_id
+IBDControl（IBD,Control）
+UCCD(UC,CD)	
+Region(USA,GBR,DNK,NLD,AUS,CHN,ESP)
+
+文件"3_public_relative_abundance.csv"
+第一列是species，
+剩下的列则是不同样本的菌的丰度
+
+
+根据 IBD incidence and prevalence，我将不同国家 classifies into three distinct epidemiologic stages,
+【参考文章Global evolution of inflammatory bowel disease across epidemiologic stages https://www.nature.com/articles/s41586-025-08940-0；The global burden of inflammatory bowel disease: from 2025 to 2045  https://www.nature.com/articles/s41575-025-01097-1?fromPaywallRec=false】
+在目前提供的数据中
+CHN属于IBD stage 1，
+ESP属于IBD stage 2，
+DNK ,ESP, GBR, NLD, USA, AUS属于IBD stage3
+
+我的hypothesis是：不同epidemiologic stage的国家，虽然大家都是IBD病人，但是具有不同的IBD微生物特征
+
+
+因此我希望通过比较不同epidemiologic stage的国家的IBD和control的差异，来找到他们的一些独有和共有的特征。
+1. 做一个总的sample size统计，不同epidemiologic stage的IBD和control各有多少人，可以画一些地图，饼状图来展示。
+
+2. 因为不同研究之间存在批次效应, 从原始数据或样本 ID 规则中衍生批次变量, 去除所有不同研究的批次效应。
+
+3. 先进行alpha多样性的分析，绘制分面图，查看不同epidemiologic stage的IBD和control的alpha多样性不同指标的差异,加上显著性
+
+4. 进行beta多样性的分析，绘制pcoa的图，颜色表示疾病（IBD或control）、形状表示不同epidemiologic stage。计算对gut microbiome compostion的解释度（用PERMANOVA计算R2，加上显著性）
+
+5. 绘制四个堆叠柱状图，这些图都是有三个部分，每个部分是每个epidemiologic stage，x轴是不同的sample，y轴是不同phylum的百分比，(物种名多为“属_种”形式（如 `Faecalibacterium_prausnitzii`），需额外步骤（如参考分类库或名称规则）汇总到门水平再做堆叠图。)样本的顺序按照每个epidemiologic stage内样本的Firmicutes从多到少排列，这四个图分别是：
+一个是不同epidemiologic stage的CD病人
+一个是不同epidemiologic stage的UC病人
+一个是不同epidemiologic stage的IBD病人
+一个是不同epidemiologic stage的control
+
+5. 
+【尝试1】
+对不同epidemiologic stage的IBD和control 进行比较，找到不同epidemiologic stage差异species的特征。
+分别用lefse和maaslin2和maaslin3进行差异比较，用adjust p<0.05作为阈值（如果无法筛选出来结果，可以放大到0.25）
+画图展示每个epidemiologic stage的差异菌种，利用venn或upsetR绘制enriched和depleted的差异菌的独有和特有情况。
+主要关注在不同epidemiologic stage的IBD特征species（比如某个细菌只在某个stage有，或者不同stage这个菌的prevalence或abundance有差异），你可以进行其他的分析来说明这一点
+你可以将筛选出来的菌群，计算他们在不同国家/stage的IBD和control的prevalence或abundance，画热图、barplot等来展示。
+这是关键的部分，是为了说明不同epidemiologic stage具有不同的IBD特征species，这些species可以反映这个stage的IBD病人的特征
+
+【尝试2】
+或者你可以把不同国家分别对IBD和control 进行比较，找到差异的species。
+最后比较不同国家的差异菌，看看这些差异菌群是否存在什么特征，而处于同一个epidemiologic stage的国家会具有相同的特征。
+
+【尝试3】
+这个不同epidemiologic stage的菌群特征不用仅限于具体的species，也可以是菌群之间的关系，比如某个stage就会出现特定的几个菌的相关关系，比如co-abundance，请你找到这样的关系特征、或者“菌群模式”或者比如xx菌呈现出高prevalence但是低abundance而xxx菌呈现出低prevalence但是高abundance。
+
+6. 根据上面找到的不同epidemiologic stage具有不同的IBD特征species/或者相关关系/或者菌群模式/或者prevalence和abundance的关系，为每个country计算一个分数，(可以先为每个国家的IBD病人计算一个分数，在通过一定计算，将这个国家的IBD病人的分数通过考虑样本量等因素之后，转化为该国家的一个分数)，再把这个分数与每个国家的prevalence和incidence做correlation，我希望是有正相关的。至于如何计算出这个分数，你可以考虑用不同的机器学习、深度学习的方法，但是要告诉我，你用了什么方法，放进去了什么species
+
+最后这个研究就是发现了不同epidemiologic stage的国家，（虽然大家都是IBD病人，但是）具有不同的IBD微生物特征。这些特征反映了这个国家的IBD epidemiologic stage，并且可以用于预测他们的prevalence和incidence。
+
+上述要求的分析是一定要做的，但你可以根据你对这个课题的理解，围绕我这个hypothesis做一些其他的分析。尽量充实这项研究。
+
+比如对于第5、第6，你可以根据搜索微生物相关文献或者一些数学方法，用一些合适的方法来识别这个特征/关系/模式.
+最后的model你可以进行不同的尝试
+
+请将你所有的分析整合成一个类似实验报告的东西，每个分析要有具体的方法、结果、结果解读、讨论和结论。
+关于图的风格和颜色都需要统一，不需要输出pdf，都输出png，图的背景都需要白色
+每个分析的R代码和注释、结果表格和图都保存在一个文件夹，一个分析一个文件夹，并做好命名。如果有不同的尝试，就建立子文件夹。
+
+最后请给我一个你觉得最好的结果进行整合，把它写成一个manuscript，需要有合适的逻辑，进行一个总的汇报。
+
+

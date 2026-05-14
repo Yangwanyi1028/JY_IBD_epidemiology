@@ -7,7 +7,7 @@
 # 设置工作路径
 tryCatch(
   { root_dir <- dirname(dirname(rstudioapi::getSourceEditorContext()$path)) },
-  error = function(e) { root_dir <- getwd() }
+  error = function(e) { root_dir <<- getwd() }
 )
 if (!file.exists("2_metadata_common.csv")) root_dir <- dirname(getwd())
 setwd(root_dir)
