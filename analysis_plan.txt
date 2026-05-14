@@ -1,0 +1,47 @@
+Title: Analysis of the Human Gut Microbiome in Relation to Inflammatory Bowel Disease (IBD) Across Different Epidemiological Stages
+
+Objective: To investigate and compare the gut microbiome characteristics of IBD patients and controls from different countries classified into three epidemiological stages based on IBD incidence and prevalence.
+
+Data Files:
+1. Sample Data: "1_iso_country_Region_stage_prevalence_incidence.csv" with columns iso, Country, Region, stage, prevalence, incidence (Countries included: CHN, DNK, ESP, GBR, NLD, USA, AUS).
+2. Metadata: "2_metadata_common.csv" with columns sample_id, IBDControl (IBD, Control), UCCD (UC, CD), Region (USA, GBR, DNK, NLD, AUS, CHN, ESP).
+3. Abundance Data: "3_public_relative_abundance.csv" with the first column as species and the remaining columns as abundance data for different samples.
+
+Methodology:
+1. Classify countries based on IBD stages:
+   - CHN: IBD stage 1
+   - ESP: IBD stage 2
+   - DNK, GBR, NLD, USA, AUS: IBD stage 3
+
+2. Hypothesis: Countries in different epidemiological stages will have distinct gut microbiome characteristics among IBD patients.
+
+3. Tasks and Analyses:
+   a. Generate a summary of sample sizes for IBD and control groups across different epidemiological stages, illustrated with maps and pie charts.
+   b. Address batch effects in the raw data; derive batch variables from sample ID rules and adjust for analysis consistency.
+   c. Perform alpha diversity analysis and visualize the differences in alpha diversity metrics between IBD and control groups across epidemiological stages with significance levels.
+   d. Conduct beta diversity analysis using PCoA plots, using color to represent disease status (IBD or control) and shape to denote different epidemiological stages. Calculate the variance explained by gut microbiome composition using PERMANOVA and report significance.
+   e. Create four stacked bar charts representing different phyla proportions for samples across epidemiological stages. The samples should be ordered by Firmicutes abundance:
+      - CD patients across stages
+      - UC patients across stages
+      - IBD patients across stages
+      - Control group across stages
+
+4. Comparative Analyses:
+   a. Identify distinct species characteristics between IBD and control groups across epidemiological stages using LEfSe and MaAsLin methods with adjusted p-value thresholds (initially set to <0.05, can be adjusted to <0.25 if necessary). Visualize results with Venn diagrams or UpSetR for enriched and depleted species.
+   b. Alternatively, compare IBD and control groups by country to identify differential species and their characteristics across epidemiological stages.
+   c. Explore relationships between microbiome species, such as co-abundance or prevalence-abundance dynamics, to identify unique patterns associated with each epidemiological stage.
+
+5. Scoring System:
+   a. Calculate a score for each country based on the identified IBD characteristic species or relationships. Consider sample size in the scoring method.
+   b. Correlate this score with countries' prevalence and incidence of IBD, aiming for a positive correlation.
+   c. Methodology suggestions include machine learning or deep learning approaches; specify the methods and species involved.
+
+Final Deliverables:
+1. Compile all analyses into a structured report, including detailed methods, results, interpretations, discussions, and conclusions.
+2. Ensure visualizations are consistent in style and format (white background, output as PNG).
+3. Document all R code with comments, result tables, and figures organized in individual folders named appropriately, with subfolders for alternative analyses.
+4. Produce a final manuscript integrating the best findings with logical structure and comprehensive reporting.
+
+Additional Recommendations:
+1. Explore literature or mathematical methods for deeper analysis of microbial characteristics or relationships.
+2. Consider various models for data interpretation and ensure the background methodologies are robust.

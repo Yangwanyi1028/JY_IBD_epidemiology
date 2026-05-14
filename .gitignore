@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Large data files — keep raw cohort files out of git
+IBD_GBDdata/*.txt
+IBD_GBDdata/*.csv
+IBD_GBDdata/integrated_*.csv
+IBD_GBDdata/country_*.csv
+
+# Large abundance matrix (27 MB — store externally or regenerate via integrate_data.py)
+3_public_relative_abundance.csv
+
+# Analysis outputs (regenerable)
+*/output/
